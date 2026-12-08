@@ -4,14 +4,12 @@
 namespace Dhl\Express\Webservice\Soap\Type\ShipmentRequest\InternationalDetail\ExportDeclaration\ExportLineItems;
 
 
-use Dhl\Express\Webservice\Soap\Type\Common\Numeric;
 use Dhl\Express\Webservice\Soap\Type\Common\Ship\Address\CountryCode;
 use Dhl\Express\Webservice\Soap\Type\Common\YesNo;
 use Dhl\Express\Webservice\Soap\Type\ShipmentRequest\InternationalDetail\ExportDeclaration\ExportLineItems\ExportLineItem\CommodityCode;
 use Dhl\Express\Webservice\Soap\Type\ShipmentRequest\InternationalDetail\ExportDeclaration\ExportLineItems\ExportLineItem\ECCN;
 use Dhl\Express\Webservice\Soap\Type\ShipmentRequest\InternationalDetail\ExportDeclaration\ExportLineItems\ExportLineItem\ExportReasonType;
 use Dhl\Express\Webservice\Soap\Type\ShipmentRequest\InternationalDetail\ExportDeclaration\ExportLineItems\ExportLineItem\ItemDescription;
-use Dhl\Express\Webservice\Soap\Type\ShipmentRequest\InternationalDetail\ExportDeclaration\ExportLineItems\ExportLineItem\Quantity;
 use Dhl\Express\Webservice\Soap\Type\ShipmentRequest\InternationalDetail\ExportDeclaration\ExportLineItems\ExportLineItem\QuantityUnitOfMeasurement;
 use Dhl\Express\Webservice\Soap\Type\ShipmentRequest\InternationalDetail\ExportDeclaration\ExportLineItems\ExportLineItem\UnitPrice;
 use Dhl\Express\Webservice\Soap\Type\ShipmentRequest\Packages\RequestedPackages\Weight;
@@ -44,13 +42,13 @@ class ExportLineItem
     private $ExportReasonType;
     /**
      * Serial number for the items
-     * @var Numeric
+     * @var int
      */
     public $ItemNumber;
     /**
      * Number of pieces of a particular line item
      *
-     * @var Quantity
+     * @var int
      */
     private $Quantity;
     /**
@@ -161,7 +159,7 @@ class ExportLineItem
      */
     public function getItemNumber()
     {
-        return (int)$this->ItemNumber;
+        return $this->ItemNumber;
     }
     
     /**
@@ -171,27 +169,27 @@ class ExportLineItem
      */
     public function setItemNumber($ItemNumber)
     {
-        $this->ItemNumber = new Numeric($ItemNumber);
+        $this->ItemNumber = (int)$ItemNumber;
         
         return $this;
     }
     
     /**
-     * @return Quantity
+     * @return int
      */
-    public function getQuantity(): Quantity
+    public function getQuantity(): int
     {
         return $this->Quantity;
     }
     
     /**
-     * @param Quantity $Quantity
+     * @param int $Quantity
      *
-     * @return int
+     * @return ExportLineItem
      */
     public function setQuantity(int $Quantity): ExportLineItem
     {
-        $this->Quantity = new Quantity($Quantity);
+        $this->Quantity = $Quantity;
         
         return $this;
     }
